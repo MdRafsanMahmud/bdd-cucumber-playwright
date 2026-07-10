@@ -1,0 +1,28 @@
+{
+  "type": "module",
+  "name": "a1qa-js-playwright-framework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "imports": {
+    "#framework/*": "./framework/*",
+    "#tests/*": "./tests/*"
+  },
+  "scripts": {
+    "install:chosen": "npx playwright install %BROWSER%",
+    "test:bdd": "cucumber-js",
+    "clean:allure": "rimraf allure-results && rimraf allure-report",
+    "test:bdd:allure": "npm run clean:allure && npm run test:bdd && npx allure generate allure-results && npx allure open allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.6.0",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^24.10.13",
+    "allure-cucumberjs": "^3.4.5",
+    "ts-node": "^10.9.2",
+    "rimraf": "^5.0.0"
+  }
+}
