@@ -1,83 +1,93 @@
-# a1qa JavaScript Playwright Framework
+# 🎭 BDD Cucumber Playwright Automation Framework
 
-This repository contains a test automation framework built with **Playwright** and **JavaScript**. It is designed for scalability, stability, and strict test isolation, utilizing a custom **Browser Wrapper** and **Fixture-based** architecture.
+[![Playwright](https://img.shields.io/badge/Playwright-Enabled-green?logo=playwright)](https://playwright.dev/)
+[![Cucumber](https://img.shields.io/badge/Cucumber-BDD-brightgreen?logo=cucumber)](https://cucumber.io/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 
-The framework adheres to the **Page Object Model (POM)** pattern and uses **Element Wrappers** to standardize UI interactions.
+An enterprise-grade, scalable, and highly maintainable test automation framework built with **Playwright**, **Cucumber (BDD)**, and **JavaScript**. Designed to ensure software quality through strict test isolation, custom browser wrappers, and an intuitive Page Object Model (POM) architecture.
+
+## 🌟 Architecture & Design Patterns
+This framework was engineered with best practices in mind to support large-scale test suites:
+- **Behavior-Driven Development (BDD):** Utilizes Cucumber to bridge the gap between technical and non-technical stakeholders with readable `.feature` files.
+- **Page Object Model (POM):** Encapsulates UI interactions within dedicated page classes, promoting code reusability and reducing maintenance overhead.
+- **Custom Element Wrappers:** Standardized classes (`Button`, `TextBox`, `Label`) that encapsulate smart waits, dynamic element resolution, and automated logging.
+- **Fixture-based Test Isolation:** Guarantees that every scenario executes in a completely pristine browser context, eliminating state pollution and flaky tests.
+
+## 🚀 Key Features
+- **Cross-Browser Execution:** Native support for fast, reliable execution across Chromium, Firefox, and WebKit.
+- **Smart Waits & Auto-Retries:** Built-in mechanisms to handle asynchronous web applications seamlessly without hardcoded sleeps.
+- **Centralized Configuration:** Environment-agnostic design managed via central configuration (`settings.json`, `playwright.config.js`).
+- **Comprehensive Reporting:** Ready to be integrated with robust reporting tools (like Allure) for clear visibility into test execution results.
+
+## 🛠️ Tech Stack
+- **Core:** JavaScript (ES6+), Node.js
+- **Automation Engine:** Playwright
+- **Test Runner / BDD:** Cucumber.js
+- **Design Patterns:** Page Object Model (POM), Singleton, Facade (Browser Wrapper)
 
 ---
 
-## 🚀 Features
+## 📥 Getting Started
 
-* **Playwright Native:** Fast, reliable execution on Chromium, Firefox, and WebKit.
-* **Custom Browser Wrapper:** A simplified interface (`Browser.js`) for managing tabs, windows, and navigation, preventing state pollution.
-* **Smart Isolation:** Uses **Test-Scoped Fixtures** to guarantee that every test runs in a completely fresh environment (clean cookies, storage, and context).
-* **Element Wrappers:** Custom classes (`Button`, `TextBox`, `Label`, etc.) that encapsulate logging and smart waits.
-* **Configurable:** Centralized configuration via `utils/ConfigReader.js` that works with  and `playwright.config.js`.
+### Prerequisites
+- **Node.js**: Version 18.x or higher
+- **NPM**: (bundled with Node.js)
+- **IDE**: Visual Studio Code (recommended)
 
----
+### Installation
 
-## 🛠️ Prerequisites
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/MdRafsanMahmud/bdd-cucumber-playwright.git
+   cd bdd-cucumber-playwright
+   ```
 
-* **Node.js**: Version 18.x or higher
-* **NPM**: (bundled with Node.js)
-* **IDE**: Visual Studio Code (recommended) with the *Playwright Test for VSCode* extension.
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
----
+3. **Install Playwright browsers:**
+   ```bash
+   npx playwright install
+   ```
 
-## 📥 Installation
+## 🎯 Executing Tests
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/a1qa-education/a1qa-js-playwright-framework.git
-    cd a1qa-js-playwright-framework
-    ```
+To run the BDD test suite (depending on your `package.json` scripts):
+```bash
+npm test
+```
+*(Check the `package.json` file for other customized run scripts)*
 
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
-
-3.  **Install Playwright browsers:**
-    ```bash
-    npx playwright install
-    ```
 ---
 
 ## 🏗️ Project Structure
 
-The project is structured into two main directories: `framework/` (core logic) and `tests/` (specifications).
+The repository is modularly structured, separating core framework logic from test specifications to ensure scalability.
 
 ```text
-a1qa-js-playwright-framework/
-├── framework/
-│   ├── config/
-│   │   ├── settings.json      # Environment configuration
-│   │   └── testdata.json      # Static test data
+bdd-cucumber-playwright/
+├── framework/                 # Core Framework Engine
+│   ├── config/                # Environment & Test Data Configurations
 │   ├── ui/
-│   │   ├── browser/
-│   │   │   └── Browser.js     # Core wrapper for Page/Context management
-│   │   ├── constants/
-│   │   │   ├── ElementTypes.js
-│   │   │   └── Timeouts.js
-│   │   ├── elements/          # Element Wrappers
-│   │   │   ├── helpers/       # Helper states (e.g., elementState.js)
-│   │   │   ├── BaseElement.js
-│   │   │   ├── Button.js
-│   │   │   ├── TextBox.js
-│   │   │   ├── Checkbox.js
-│   │   │   ├── Dropdown.js
-│   │   │   └── Label.js
-│   │   ├── fixtures/
-│   │   │   └── browser.fixture.js # Fixture to inject the isolated Browser
-│   │   └── pages/
-│   │   │   └── BasePage.js    # Parent class for all Page Objects
-│   └── utils/
-│       ├── ConfigReader.js
-│       ├── FrameUtils.js
-│       └── locatorHelper.js
-├── tests/                     # Test Specifications
-│   ├── pages/                 # Project-specific Page Objects
-│   │   └── MainPage.js
-│   └── demo.spec.js           # Example Test File
-├── playwright.config.js       # Main Playwright configuration
-└── package.json               # Dependencies and Scripts
+│   │   ├── browser/           # Custom Browser/Context Management
+│   │   ├── elements/          # Reusable UI Element Wrappers (Button, TextBox, etc.)
+│   │   ├── fixtures/          # Test-Scoped Fixture injections
+│   │   └── pages/             # Base Page Object definitions
+│   └── utils/                 # Helpers (ConfigReader, locators, etc.)
+├── tests/                     # Test Implementation
+│   ├── features/              # Cucumber BDD .feature files
+│   ├── pages/                 # Application-specific Page Objects
+│   └── steps/                 # Step Definitions mapping to feature files
+├── package.json               # Dependencies and executable scripts
+└── cucumber.js                # Cucumber configuration
+```
+
+## 👨‍💻 Author
+**Md. Rafsan Mahmud**  
+Passionate Quality Assurance & Test Automation Engineer  
+[GitHub Profile](https://github.com/MdRafsanMahmud)
+
+---
+*If you find this repository helpful, feel free to give it a ⭐!*
