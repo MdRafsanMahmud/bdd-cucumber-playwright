@@ -25,6 +25,13 @@ This framework was engineered with best practices in mind to support large-scale
 - **Test Runner / BDD:** Cucumber.js
 - **Design Patterns:** Page Object Model (POM), Singleton, Facade (Browser Wrapper)
 
+## 🛠️ Report
+<img width="1919" height="1005" alt="image" src="https://github.com/user-attachments/assets/1dce38ef-7c6d-40b4-888b-ae486c7a3e1b" />
+<img width="1919" height="999" alt="image" src="https://github.com/user-attachments/assets/d991d87d-9807-488a-97d2-dac3e9ac975a" />
+<img width="1919" height="997" alt="image" src="https://github.com/user-attachments/assets/60b6deee-d9a5-43c6-8fb4-4c446271f705" />
+
+
+
 ---
 
 ## 📥 Getting Started
