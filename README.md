@@ -94,7 +94,6 @@ bdd-cucumber-playwright/
 ## 👨‍💻 Author
 **Md. Rafsan Mahmud**  
 Passionate Quality Assurance & Test Automation Engineer  
-[GitHub Profile](https://github.com/MdRafsanMahmud)
-
+[Linkedin Profile](https://www.linkedin.com/in/mdrafsanmahmud/)
 ---
 *If you find this repository helpful, feel free to give it a ⭐!*
